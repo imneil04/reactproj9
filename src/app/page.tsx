@@ -56,21 +56,23 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-red-50 p-6 text-center">
       <h1 className="text-4xl font-bold text-red-700">🎄 Christmas Draw Lots 2026</h1>
-      <p className="mt-3 text-lg">Max gift value: <b>{CONFIG.budget}</b></p>
-      <p className="text-gray-700">Gift category: {CONFIG.category}</p>
-
+      <div className="shadow-lg rounded-lg mb-2 w-50 mx-auto"><p className="mt-3 text-lg">Gift value: <b>{CONFIG.budget}</b></p></div>
+      <p className="text-gray-800">Gift category: {CONFIG.category}</p>
+      <p className="text-gray-800 mt-3 text-sm font-semibold">Please refresh the browser to see updated picker</p>
+      <p className="text-sm mt-2"><span className="text-red-600 font-semibold">Note: </span>anything that is greyed out means someone has already picked it.</p>
       {receiver ? (
         <div className="mx-auto mt-10 max-w-sm rounded-2xl bg-white p-8 shadow">
           <p>You are gifting to…</p>
-          <p className="mt-2 text-4xl font-bold text-green-700">{receiver} 🎁</p>
-          <p className="mt-4 text-sm text-gray-500">Keep it secret!</p>
+          <p className="mt-2 text-4xl font-bold text-green-700 animate-pulse">{receiver} 🎁</p>
+          <p className="mt-4 text-sm text-gray-500">Please keep it secret!</p>
+          <p className="mt-4 text-sm text-gray-700">You can now close this window.</p>
         </div>
       ) : (
         <>
           <input
             type="text"
             className="mt-6 w-64 rounded shadow-lg p-2 text-center"
-            placeholder="Please type your name"
+            placeholder="Please type your first name"
             autoComplete="off"
             value={name}
             onChange={(e) => { setName(e.target.value); setMessage(""); }}

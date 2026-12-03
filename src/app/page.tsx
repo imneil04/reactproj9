@@ -69,8 +69,8 @@ export default function Home() {
         <>
           <input
             type="text"
-            className="mt-6 w-64 rounded border p-2 text-center"
-            placeholder="Type your name"
+            className="mt-6 w-64 rounded shadow-lg p-2 text-center"
+            placeholder="Please type your name"
             autoComplete="off"
             value={name}
             onChange={(e) => { setName(e.target.value); setMessage(""); }}
